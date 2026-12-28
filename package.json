@@ -1,0 +1,42 @@
+{
+  "name": "great-circle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn a year of travel into a cinematic satellite-map reel.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "scripts": {
+    "dev": "node server/index.mjs --dev",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.mjs",
+    "test": "vitest run",
+    "render": "node scripts/render.mjs",
+    "build:web": "tsc --noEmit && vite build --mode hosted",
+    "build:amplify": "npm run build:web && node hosting/amplify.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/b612": "^6.0.0",
+    "@fontsource/libre-caslon-display": "^6.0.0",
+    "maplibre-gl": "^6.23.1",
+    "mediabunny": "^1.66.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "undici": "^8.14.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

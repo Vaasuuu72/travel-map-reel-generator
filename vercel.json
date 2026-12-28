@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build:web",
+  "outputDirectory": "dist",
+  "regions": ["fra1"],
+  "functions": { "api/tile.mjs": { "maxDuration": 60, "includeFiles": "public/graph/land.bin" } },
+  "rewrites": [{ "source": "/tiles/sat/:z(\\d+)/:x(\\d+)/:y(\\d+).webp", "destination": "/api/tile?z=:z&x=:x&y=:y" }],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/tiles/sat/(0|1|2|3|4|5|6)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
+  ]
+}

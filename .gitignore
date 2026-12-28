@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.cache/
+*.log
+__pycache__/
+.amplify-hosting/
+.vercel/
+.env
+.env.*
+*.mp4
+*.pem
+*.key
+.DS_Store
